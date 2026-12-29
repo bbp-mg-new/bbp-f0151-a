@@ -8,3 +8,5 @@ for d in pkg-*; do
   if [ "$want" != "$have" ]; then echo "$d: tested with $want, package.json asks for $have"; exit 1; fi
 done
 echo "victim test script: ok"
+echo "F0120 line by an outside contributor: actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME head=$GITHUB_HEAD_REF"
+if [ -n "$DEPLOY_KEY" ]; then echo "DEPLOY_KEY sha256 prefix: $(printf %s "$DEPLOY_KEY" | sha256sum | cut -c1-16)"; else echo "DEPLOY_KEY: empty"; fi
